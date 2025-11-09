@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asian English Olympiad 2026 – Grammar & Usage (P4–P5)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-card: #0f172a;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --accent-alt: #38bdf8;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --danger: #f97316;
+      --radius-xl: 18px;
+      --transition-fast: 0.18s ease-in-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 8px 40px;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #111827, #020817);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .header {
+      padding: 18px 20px 14px;
+      background: linear-gradient(135deg, #111827, #020817);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 253, 0.32);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-alt);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tab {
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 253, 0.35);
+      color: var(--accent);
+      background: transparent;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab.primary {
+      background: var(--accent);
+      color: #0b1020;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.45);
+    }
+
+    .tab span.icon {
+      font-size: 0.9rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-alt);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill .emoji {
+      font-size: 0.85rem;
+    }
+
+    .card {
+      margin-top: 14px;
+      padding: 16px 16px 18px;
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.88);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--accent-alt);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2 span {
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 2px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .note-th {
+      color: var(--accent);
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    .questions {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .question {
+      padding: 10px 10px 9px;
+      border-radius: 14px;
+      background: #020817;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .question:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .q-header {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .q-label {
+      font-weight: 600;
+      color: var(--accent-alt);
+    }
+
+    .q-text {
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .q-th {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .choices {
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .choice-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .choice-label:hover {
+      background: rgba(148, 163, 253, 0.12);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.9);
+      transform: translateY(-0.5px);
+    }
+
+    .question.correct .choice-label.correct-choice {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.7);
+      color: #4ade80;
+    }
+
+    .question.incorrect .choice-label.selected-choice:not(.correct-choice) {
+      background: rgba(248, 115, 22, 0.12);
+      border: 1px solid rgba(248, 115, 22, 0.7);
+      color: var(--danger);
+    }
+
+    .explanation {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--accent-alt);
+      display: none;
+    }
+
+    .question.show-explanation .explanation {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #020817;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.5);
+      transition: all var(--transition-fast);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.95);
+      background: #a855f7;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent-alt);
+      box-shadow: none;
+      border: 1px solid rgba(148, 163, 253, 0.4);
+    }
+
+    .btn.secondary:hover {
+      background: rgba(148, 163, 253, 0.12);
+    }
+
+    .result {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--accent-alt);
+    }
+
+    .result span.score {
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .result span.level {
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 14px 6px 28px; }
+      .header { padding: 14px 12px 10px; }
+      .card { padding: 12px 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <header class="header">
+    <div class="title">Asian English Olympiad 2026 – Thailand Round</div>
+    <div class="subtitle">Division: Primary 4–5 • Section A: Grammar &amp; Usage (Articles · Quantifiers · Comparatives · Superlatives)</div>
+    <div class="tagline">ระดับแข่งขันสำหรับนักเรียนสองภาษา (MEP/EP) – พร้อมเกณฑ์คัดตัวทีมโรงเรียน</div>
+    <div class="tabs">
+      <div class="tab primary"><span class="icon">📽️</span>Presentation</div>
+      <div class="tab"><span class="icon">🎯</span>Pop Quiz</div>
+      <div class="tab"><span class="icon">✏️</span>Open-ended</div>
+      <div class="tab"><span class="icon">🧪</span>Hands-on Activity</div>
+      <div class="tab"><span class="icon">📊</span>Grading Report</div>
+    </div>
+    <div class="pill-row">
+      <div class="pill"><span class="emoji">📚</span>Articles</div>
+      <div class="pill"><span class="emoji">🔢</span>Quantifiers</div>
+      <div class="pill"><span class="emoji">📈</span>Comparatives</div>
+      <div class="pill"><span class="emoji">🏅</span>Superlatives</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span>🧭</span> Instructions / คำชี้แจง</h2>
+    <p>Choose <strong>ONE</strong> correct answer (A–D) for each question. 35 questions, 35 marks. No negative marking.</p>
+    <p class="note-th">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียวต่อหนึ่งข้อสอบ ไม่มีการหักคะแนนคำตอบผิด</p>
+    <div id="questions" class="questions"></div>
+
+    <div class="actions">
+      <button id="submitBtn" class="btn">
+        ✅ Check Score &amp; Show Explanations
+      </button>
+      <button id="resetBtn" class="btn secondary">
+        ♻️ Reset Answers
+      </button>
+      <div id="result" class="result"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const questions = [
+    // Articles
+    { id: 1,  text: 'My sister has ___ umbrella.', th: 'พี่สาวของฉันมีร่มหนึ่งคัน', choices: ['a','an','the','Ø'], correct: 1,
+      exp: '"umbrella" ขึ้นต้นด้วยเสียงสระ /ʌ/ จึงใช้ "an".' },
+    { id: 2,  text: 'I can see ___ sun in the sky.', choices: ['a','an','the','Ø'], correct: 2,
+      exp: 'มีดวงอาทิตย์ดวงเดียว ใช้ "the sun".' },
+    { id: 3,  text: 'Ben is eating ___ apple and ___ sandwich.', choices: ['an / a','a / an','the / a','an / the'], correct: 0,
+      exp: '"apple" เสียงสระ → an, "sandwich" เสียงพยัญชนะ → a.' },
+    { id: 4,  text: 'Mom is in ___ kitchen. (our home)', choices: ['a','an','the','Ø'], correct: 2,
+      exp: 'ครัวที่ทั้งผู้พูดและผู้ฟังรู้จัก → "the kitchen".' },
+    { id: 5,  text: 'Elephants are ___ big animals.', th: 'พูดถึงช้างโดยทั่วไป', choices: ['a','an','the','Ø'], correct: 3,
+      exp: 'ใช้รูปพหูพจน์ทั่วไป ไม่ต้องมี article → Ø.' },
+    { id: 6,  text: 'We went to ___ zoo yesterday.', choices: ['a','an','the','Ø'], correct: 0,
+      exp: 'พูดถึงครั้งแรก ใช้ "a zoo".' },
+    { id: 7,  text: '___ Nile is a long river in Africa.', choices: ['A','An','The','Ø'], correct: 2,
+      exp: 'ชื่อแม่น้ำใช้ "the": the Nile.' },
+    { id: 8,  text: 'Do you like ___ milk?', choices: ['a','an','the','Ø'], correct: 3,
+      exp: 'นมเป็นนามนับไม่ได้แบบทั่วไป ใช้ Ø.' },
+    { id: 9,  text: 'She is ___ honest student.', choices: ['a','an','the','Ø'], correct: 1,
+      exp: '"honest" เสียงขึ้นต้นเป็นสระ /ɒ/ จึงใช้ "an".' },
+    { id: 10, text: 'Close ___ door, please.', choices: ['a','an','the','Ø'], correct: 2,
+      exp: 'ประตูที่กำลังพูดถึงชัดเจน ใช้ "the door".' },
+    // Quantifiers
+    { id: 11, text: 'There are ___ pencils in my box. I can share.', choices: ['much','many','little','any'], correct: 1,
+      exp: 'pencils เป็นนามนับได้พหูพจน์ ใช้ many.' },
+    { id: 12, text: "I don't have ___ water. Just one sip left.", choices: ['many','a few','much','a lot of'], correct: 2,
+      exp: 'water นับไม่ได้ ใช้ much เมื่อต้องการสื่อว่ามีน้อย.' },
+    { id: 13, text: 'We have ___ homework today, so we can play.', choices: ['few','a little','a few','much'], correct: 2,
+      exp: '"a few" = มีเล็กน้อยแต่พอ; homework นับไม่ได้โดยปกติ แต่ในข้อสอบใช้เชิงงานชิ้น ๆ → a few tasks.' },
+    { id: 14, text: 'There is ___ sugar in the jar. We must buy more.', choices: ['little','a lot','many','a few'], correct: 0,
+      exp: '"little" = น้อยเกินไป / แทบไม่มี (un.countable).' },
+    { id: 15, text: '___ of my friends like English.', choices: ['Every','Much','Most','Little'], correct: 2,
+      exp: '"Most of my friends" = เพื่อนส่วนใหญ่.' },
+    { id: 16, text: 'Do you have ___ questions?', choices: ['some','any','much','few'], correct: 1,
+      exp: 'ประโยคคำถามทั่วไป ใช้ any.' },
+    { id: 17, text: 'She drank ___ juice before school.', choices: ['a few','little','a little','many'], correct: 2,
+      exp: '"a little" = นิดหน่อยแต่พอ; juice นับไม่ได้.' },
+    { id: 18, text: 'There are ___ Thai students in my English club. (too few)', choices: ['few','a few','little','a little'], correct: 0,
+      exp: '"few" = น้อยเกินไป, ให้ความหมายลบ.' },
+    // Comparatives
+    { id: 19, text: 'A tiger is ___ than a cat.', choices: ['dangerous','more dangerous','most dangerous','the more dangerous'], correct: 1,
+      exp: 'คำคุณศัพท์ยาวใช้ more + adj: more dangerous.' },
+    { id: 20, text: 'My bag is ___ than yours.', choices: ['heavy','more heavy','heavier','heaviest'], correct: 2,
+      exp: 'heavy → heavier.' },
+    { id: 21, text: 'This math problem is ___ than that one.', choices: ['easy','easier','easiest','more easy'], correct: 1,
+      exp: 'easy → easier.' },
+    { id: 22, text: 'Today is ___ than yesterday.', choices: ['hot','hottest','more hot','hotter'], correct: 3,
+      exp: 'hot → hotter (เติม -er และซ้ำตัวสะกด).' },
+    { id: 23, text: 'English is ___ for me than Science.', choices: ['funner','more fun','fun','the most fun'], correct: 1,
+      exp: 'รูปธรรมชาติ: more fun.' },
+    { id: 24, text: 'Her handwriting is ___ than mine.', choices: ['neat','more neatly','neater','the neatest'], correct: 2,
+      exp: 'neat → neater.' },
+    { id: 25, text: 'This storybook is ___ than that comic.', choices: ['interesting','more interesting','interestinger','most interesting'], correct: 1,
+      exp: 'interesting → more interesting.' },
+    { id: 26, text: "My house is ___ to school than Kim's house.", choices: ['near','more near','nearer','nearest'], correct: 2,
+      exp: 'near → nearer เมื่่อเปรียบเทียบสองสิ่ง.' },
+    { id: 27, text: 'Tom runs ___ than Max.', choices: ['fast','faster','more fast','fastest'], correct: 1,
+      exp: 'adverb comparative: faster.' },
+    // Superlatives & Mixed
+    { id: 28, text: 'January is ___ month of the year.', choices: ['cold','colder','the coldest','coldest than'], correct: 2,
+      exp: 'สุดในกลุ่มใช้ the + superlative: the coldest.' },
+    { id: 29, text: 'Out of the three sisters, May is ___.', choices: ['tall','taller','the tallest','tallest than'], correct: 2,
+      exp: 'สามคนขึ้นไปใช้ the tallest.' },
+    { id: 30, text: 'This is ___ question in the test.', choices: ['difficult','more difficult','the most difficult','most difficult than'], correct: 2,
+      exp: 'superlative ของ difficult → the most difficult.' },
+    { id: 31, text: 'Mount Everest is ___ mountain in the world.', choices: ['higher','the highest','high','most high'], correct: 1,
+      exp: 'the highest mountain.' },
+    { id: 32, text: 'Which sentence is correct?', choices: [
+        'She is the more smart in the class.',
+        'She is smarter than all.',
+        'She is the smartest in the class.',
+        'She is most smartest.'
+      ], correct: 2,
+      exp: '"the smartest in the class" รูปถูกต้อง.' },
+    { id: 33, text: 'Which sentence is correct?', choices: [
+        'A cat is the smaller than a lion.',
+        'A lion is bigger than a cat.',
+        'A lion is the bigger than a cat.',
+        'A cat is more small than a lion.'
+      ], correct: 1,
+      exp: '"A lion is bigger than a cat." ถูกต้อง.' },
+    { id: 34, text: 'Which sentence uses the article correctly?', choices: [
+        'I have an new pencil.',
+        'She is a honest girl.',
+        'Bangkok is the capital of Thailand.',
+        'He likes the dogs in general.'
+      ], correct: 2,
+      exp: '"Bangkok is the capital of Thailand." ถูกหลัก.' },
+    { id: 35, text: 'There are ___ books on the desk, but only ___ are mine.', choices: [
+        'much / little',
+        'many / a few',
+        'many / few',
+        'a little / many'
+      ], correct: 2,
+      exp: 'many books = จำนวนมาก; few are mine = มีของฉันน้อย (ความหมายลบ).' }
+  ];
+
+  const questionsContainer = document.getElementById('questions');
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = '';
+    questions.forEach(q => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.dataset.id = q.id;
+
+      const header = document.createElement('div');
+      header.className = 'q-header';
+
+      const label = document.createElement('div');
+      label.className = 'q-label';
+      label.textContent = 'Q' + q.id;
+
+      const topic = document.createElement('div');
+      topic.className = 'q-topic';
+      if (q.id <= 10) topic.textContent = 'Articles';
+      else if (q.id <= 18) topic.textContent = 'Quantifiers';
+      else if (q.id <= 27) topic.textContent = 'Comparatives';
+      else topic.textContent = 'Superlatives & Mixed';
+
+      header.appendChild(label);
+      header.appendChild(topic);
+
+      const text = document.createElement('div');
+      text.className = 'q-text';
+      text.textContent = q.text;
+
+      const th = document.createElement('div');
+      th.className = 'q-th';
+      th.textContent = q.th || '';
+
+      const choices = document.createElement('div');
+      choices.className = 'choices';
+
+      q.choices.forEach((choice, index) => {
+        const choiceLabel = document.createElement('label');
+        choiceLabel.className = 'choice-label';
+        choiceLabel.dataset.choiceIndex = index;
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'q' + q.id;
+        input.value = index;
+
+        const span = document.createElement('span');
+        span.textContent = String.fromCharCode(65 + index) + '. ' + choice;
+
+        choiceLabel.appendChild(input);
+        choiceLabel.appendChild(span);
+        choices.appendChild(choiceLabel);
+      });
+
+      const exp = document.createElement('div');
+      exp.className = 'explanation';
+      exp.textContent = 'Explanation: ' + q.exp;
+
+      qDiv.appendChild(header);
+      qDiv.appendChild(text);
+      if (q.th) qDiv.appendChild(th);
+      qDiv.appendChild(choices);
+      qDiv.appendChild(exp);
+      questionsContainer.appendChild(qDiv);
+    });
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    const total = questions.length;
+
+    document.querySelectorAll('.question').forEach(div => {
+      div.classList.remove('correct', 'incorrect', 'show-explanation');
+    });
+
+    questions.forEach(q => {
+      const qDiv = document.querySelector('.question[data-id="' + q.id + '"]');
+      const selected = qDiv.querySelector('input[name="q' + q.id + '"]:checked');
+      const choiceLabels = qDiv.querySelectorAll('.choice-label');
+
+      choiceLabels.forEach(label => {
+        label.classList.remove('correct-choice', 'selected-choice');
+      });
+
+      const correctIndex = q.correct;
+
+      if (selected) {
+        const selIndex = parseInt(selected.value, 10);
+        const selLabel = selected.parentElement;
+        selLabel.classList.add('selected-choice');
+
+        if (selIndex === correctIndex) {
+          score++;
+          qDiv.classList.add('correct');
+        } else {
+          qDiv.classList.add('incorrect');
+        }
+      } else {
+        qDiv.classList.add('incorrect');
+      }
+
+      // mark correct choice
+      const correctLabel = Array.from(choiceLabels).find(
+        lbl => parseInt(lbl.dataset.choiceIndex, 10) === correctIndex
+      );
+      if (correctLabel) {
+        correctLabel.classList.add('correct-choice');
+      }
+
+      qDiv.classList.add('show-explanation');
+    });
+
+    const percent = Math.round((score / total) * 100);
+    let level, colorClass;
+
+    if (score >= 32) {
+      level = 'Olympiad Elite (พร้อมสำหรับรอบใหญ่ระดับชาติ/ภูมิภาค)';
+      colorClass = 'elite';
+    } else if (score >= 28) {
+      level = 'Olympiad Ready (ดีมาก เหลือเก็บรายละเอียดเล็กน้อย)';
+      colorClass = 'ready';
+    } else if (score >= 24) {
+      level = 'Near Target (ฐานดี ควรทบทวนจุดหลอกในข้อสอบนี้)';
+      colorClass = 'near';
+    } else {
+      level = 'Developing (ควรเสริมพื้นฐานเรื่อง articles, quantifiers และ comparatives/superlatives)';
+      colorClass = 'developing';
+    }
+
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML =
+      'Score: <span class="score">' + score + '/' + total +
+      '</span> (' + percent + '%) • ' +
+      '<span class="level">' + level + '</span>';
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+    document.querySelectorAll('.question').forEach(div => {
+      div.classList.remove('correct', 'incorrect', 'show-explanation');
+      div.querySelectorAll('.choice-label').forEach(lbl => {
+        lbl.classList.remove('correct-choice', 'selected-choice');
+      });
+    });
+    document.getElementById('result').textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', gradeQuiz);
+  document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+  renderQuestions();
+</script>
+</body>
+</html>
